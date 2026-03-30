@@ -1,0 +1,13 @@
+services:
+  norges-bank-mcp:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "pip install --no-cache-dir . && mcp-nb"
+    ports:
+      - "8007:8007"
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
